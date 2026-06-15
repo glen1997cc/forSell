@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import type { MediaConfig } from './MediaSlot'
+import { publicAsset } from '../lib/assets'
 import styles from './PhoneDuoShowcase.module.css'
 
 interface PhoneDuoShowcaseProps {
@@ -28,7 +29,7 @@ function PhoneScreen({ item, hue }: { item: MediaConfig; hue: number }) {
   return (
     <img
       className={styles.screenImg}
-      src={item.src}
+      src={publicAsset(item.src)}
       alt={item.caption}
       loading="lazy"
       decoding="async"

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { publicAsset } from '../lib/assets'
 import styles from './ShowcaseImage.module.css'
 
 interface ShowcaseImageProps {
@@ -29,7 +30,7 @@ export default function ShowcaseImage({ src, alt, className = '', hue = 250 }: S
 
   return (
     <img
-      src={src}
+      src={publicAsset(src)}
       alt={alt}
       className={className}
       onError={() => setFailed(true)}

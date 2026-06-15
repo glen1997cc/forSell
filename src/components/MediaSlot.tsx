@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { publicAsset } from '../lib/assets'
 import styles from './MediaSlot.module.css'
 
 export interface MediaConfig {
@@ -28,6 +29,9 @@ export default function MediaSlot({
 }: MediaSlotProps) {
   const [failed, setFailed] = useState(false)
 
+  const resolvedSrc = publicAsset(src)
+  const resolvedPoster = poster ? publicAsset(poster) : undefined
+
   if (failed) {
     return (
       <div
@@ -50,8 +54,8 @@ export default function MediaSlot({
       <div className={`${styles.wrap} ${styles[aspect]} ${className}`}>
         <video
           className={styles.media}
-          src={src}
-          poster={poster}
+          src={resolvedSrc}
+          poster={resolvedPoster}
           controls
           playsInline
           preload="metadata"
@@ -69,7 +73,7 @@ export default function MediaSlot({
     <div className={`${styles.wrap} ${styles[aspect]} ${fitClass} ${className}`}>
       <img
         className={styles.media}
-        src={src}
+        src={resolvedSrc}
         alt={caption}
         loading="lazy"
         onError={() => setFailed(true)}
