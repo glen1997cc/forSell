@@ -1,0 +1,110 @@
+.section {
+  padding: 2rem 1.5rem 4rem;
+}
+
+.card {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: 2rem 2.25rem;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(99, 102, 241, 0.08));
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: var(--radius-lg);
+}
+
+.iconWrap {
+  flex-shrink: 0;
+}
+
+.androidIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  font-size: 2.5rem;
+  background: rgba(34, 197, 94, 0.15);
+  border-radius: 20px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.copy {
+  flex: 1;
+  min-width: 200px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4ade80;
+  margin-bottom: 0.35rem;
+}
+
+.copy h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.copy p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 420px;
+}
+
+.version {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.2rem 0.6rem;
+  background: var(--surface);
+  border-radius: 6px;
+}
+
+.downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.75rem;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(34, 197, 94, 0.35);
+  white-space: nowrap;
+  transition: box-shadow 0.2s;
+}
+
+.downloadBtn:hover {
+  box-shadow: 0 12px 36px rgba(34, 197, 94, 0.45);
+}
+
+.btnIcon {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+  }
+
+  .copy p {
+    max-width: none;
+  }
+
+  .downloadBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,212 @@
+.stage {
+  position: relative;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.glow {
+  position: absolute;
+  inset: 8% 0 28%;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    hsl(var(--hue, 280) 65% 45% / 0.22),
+    transparent 68%
+  );
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.fan {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 420px;
+  margin: 0 auto;
+}
+
+.phone {
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+  width: 188px;
+  transition: z-index 0s;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.phone[data-pos='left'] {
+  left: 0;
+  transform: rotate(-8deg) translate3d(0, 14px, 0);
+  z-index: 1;
+}
+
+.phone[data-pos='center'] {
+  left: 50%;
+  width: 218px;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 3;
+}
+
+.phone[data-pos='right'] {
+  right: 0;
+  transform: rotate(8deg) translate3d(0, 14px, 0);
+  z-index: 2;
+}
+
+.phone:hover {
+  z-index: 5;
+}
+
+.device {
+  transition: transform 0.3s ease;
+  transform: translateZ(0);
+}
+
+.bezel {
+  background: linear-gradient(155deg, #22222f 0%, #101018 55%, #0a0a10 100%);
+  border-radius: 34px;
+  padding: 5px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 32px rgba(0, 0, 0, 0.5);
+}
+
+.notch {
+  width: 56px;
+  height: 14px;
+  margin: 0 auto 5px;
+  background: #000;
+  border-radius: 0 0 10px 10px;
+}
+
+.screen {
+  aspect-ratio: 9 / 19.5;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #0a0a0f;
+}
+
+.screenImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.screenFallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  background: linear-gradient(
+    160deg,
+    hsl(var(--hue, 280) 45% 14% / 0.95),
+    hsl(calc(var(--hue, 280) + 40) 35% 8% / 0.98)
+  );
+}
+
+.screenFallback span {
+  font-size: 1.25rem;
+}
+
+.screenFallback p {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65rem;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: rgba(129, 140, 248, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  border-radius: 100px;
+}
+
+.captionText {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.35;
+  max-width: 130px;
+}
+
+@media (max-width: 900px) {
+  .fan {
+    max-width: 480px;
+    height: 400px;
+  }
+
+  .phone {
+    width: 172px;
+  }
+
+  .phone[data-pos='center'] {
+    width: 200px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fan {
+    max-width: 100%;
+    height: auto;
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.5rem 0.25rem 0.75rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fan::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .fan::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+  }
+
+  .phone {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto;
+    flex: 0 0 200px;
+    width: 200px;
+    transform: none !important;
+    scroll-snap-align: center;
+  }
+
+  .phone[data-pos='center'] {
+    width: 200px;
+    transform: none !important;
+  }
+
+  .glow {
+    inset: 0;
+    opacity: 0.7;
+  }
+}
